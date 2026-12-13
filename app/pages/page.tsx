@@ -1,12 +1,24 @@
 import { prisma } from "@/lib/prisma";
 import { Navbar } from "@/components/navbar";
+import { SiteFooter } from "@/components/site-footer";
 import Link from "next/link";
-import { FileText, ChevronRight, BookOpen } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { ChevronRight, BookOpen } from "lucide-react";
+import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { getSiteConfig } from "@/lib/site-config";
+import type { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
 
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSiteConfig();
+  return {
+    title: "帮助中心",
+    description: `${site.brandName} 帮助中心：教程、常见问题与服务条款`,
+  };
+}
+
 export default async function HelpCenterPage() {
+  const site = await getSiteConfig();
   const articles = await prisma.article.findMany({
     where: { isVisible: true },
     orderBy: { createdAt: "asc" }
@@ -14,7 +26,7 @@ export default async function HelpCenterPage() {
 
   return (
     <main className="min-h-screen bg-background dark text-foreground flex flex-col">
-      <Navbar />
+      <Navbar brandName={site.brandName} logoUrl={site.logoUrl} />
       
       <div className="container mx-auto max-w-4xl px-4 py-16 flex-1">
         <div className="text-center mb-12 space-y-4">
@@ -22,7 +34,9 @@ export default async function HelpCenterPage() {
             <BookOpen className="h-8 w-8" />
           </div>
           <h1 className="text-4xl font-black tracking-tight">帮助中心</h1>
-          <p className="text-muted-foreground text-lg">这里有您需要的教程、常见问题以及服务条款</p>
+          <p className="text-muted-foreground text-lg">
+            这里有您在 {site.brandName} 需要的教程、常见问题以及服务条款
+          </p>
         </div>
 
         <div className="grid gap-4">
@@ -53,9 +67,10 @@ export default async function HelpCenterPage() {
         </div>
       </div>
 
-      <footer className="border-t py-8 text-center text-sm text-muted-foreground">
-        &copy; {new Date().getFullYear()} GeekFaka. All rights reserved.
-      </footer>
+      <SiteFooter
+        copyright={site.copyright}
+        className="border-t py-8 text-center text-sm text-muted-foreground"
+      />
     </main>
   );
 }

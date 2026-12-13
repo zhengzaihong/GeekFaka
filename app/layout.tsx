@@ -1,38 +1,34 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import { prisma } from "@/lib/prisma";
 import { CustomerService } from "@/components/customer-service";
+import { getSiteConfig } from "@/lib/site-config";
 
 const inter = Inter({ subsets: ["latin"] });
 
-export const metadata: Metadata = {
-  title: "GeekFaka - 自动发货平台",
-  description: "24小时自动发货，安全快捷",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSiteConfig();
+  return {
+    title: {
+      default: site.slogan ? `${site.brandName} - ${site.slogan}` : site.brandName,
+      template: `%s - ${site.brandName}`,
+    },
+    description: site.subSlogan || site.slogan,
+  };
+}
 
 export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  let crispId = undefined;
-  try {
-    const setting = await prisma.systemSetting.findUnique({
-      where: { key: "crisp_id" },
-    });
-    crispId = setting?.value;
-  } catch (error) {
-    // Suppress errors during build time or if DB is unreachable
-    // This allows the build to pass even if DATABASE_URL is missing in the build environment
-    console.warn("Failed to fetch crisp_id (likely during build):", error);
-  }
+  const site = await getSiteConfig();
 
   return (
-    <html lang="en" className="dark">
+    <html lang="zh-CN" className="dark">
       <body className={inter.className}>
         {children}
-        <CustomerService crispId={crispId} />
+        <CustomerService crispId={site.crispId || undefined} />
       </body>
     </html>
   );

@@ -16,6 +16,7 @@ export class EpayProvider implements PaymentAdapter {
   private privateKey: string = "";
   private isEnabled: boolean = false;
   private siteUrl: string = "";
+  private siteName: string = "GeekFaka";
 
   constructor() {}
 
@@ -33,7 +34,9 @@ export class EpayProvider implements PaymentAdapter {
               "epay_private_key",
               "epay_enabled",
               "epay_channels",
-              "site_url"
+              "site_url",
+              "site_brand_name",
+              "site_title",
             ] 
           }
         }
@@ -51,6 +54,7 @@ export class EpayProvider implements PaymentAdapter {
       this.signType = (config.epay_sign_type as "MD5" | "RSA") || "MD5";
       this.publicKey = config.epay_public_key || "";
       this.privateKey = config.epay_private_key || "";
+      this.siteName = config.site_brand_name || config.site_title || "GeekFaka";
       
       let url = config.site_url || process.env.NEXT_PUBLIC_URL || "http://localhost:3000";
       if (url.endsWith("/")) url = url.slice(0, -1);
@@ -141,7 +145,7 @@ export class EpayProvider implements PaymentAdapter {
       return_url: returnUrl,
       name: description,
       money: amount.toFixed(2),
-      sitename: "GeekFaka",
+      sitename: this.siteName,
       sign_type: this.signType
     };
 

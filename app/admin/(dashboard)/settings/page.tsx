@@ -167,18 +167,66 @@ export default function SettingsPage() {
           <Card>
             <CardHeader>
               <CardTitle>站点基础信息</CardTitle>
-              <CardDescription>配置网站的全局参数</CardDescription>
+              <CardDescription>配置品牌展示与网站全局参数，前台首页、导航、页脚、浏览器标题等共用此配置</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="grid gap-2">
-                <Label>网站标题</Label>
-                <Input 
-                  value={draftConfig.site_title || ""}
-                  onChange={e => handleChange("site_title", e.target.value)}
-                  placeholder="GeekFaka - 自动发货平台"
-                />
+              <div className="space-y-4">
+                <h3 className="text-sm font-medium text-foreground">品牌设置</h3>
+                <div className="grid gap-2">
+                  <Label>品牌名称</Label>
+                  <Input
+                    value={draftConfig.site_brand_name || draftConfig.site_title || ""}
+                    onChange={e => {
+                      handleChange("site_brand_name", e.target.value)
+                      handleChange("site_title", e.target.value)
+                    }}
+                    placeholder="我的商城"
+                  />
+                  <p className="text-xs text-muted-foreground">
+                    用于导航栏、浏览器标题、邮件发件名、支付展示名等。
+                  </p>
+                </div>
+                <div className="grid gap-2">
+                  <Label>首页宣传语</Label>
+                  <Input
+                    value={draftConfig.site_slogan || ""}
+                    onChange={e => handleChange("site_slogan", e.target.value)}
+                    placeholder="安全、便捷的数字商品交易平台"
+                  />
+                </div>
+                <div className="grid gap-2">
+                  <Label>首页副宣传语</Label>
+                  <Input
+                    value={draftConfig.site_sub_slogan || ""}
+                    onChange={e => handleChange("site_sub_slogan", e.target.value)}
+                    placeholder="全天候自动发货，支付成功即刻交付"
+                  />
+                </div>
+                <div className="grid gap-2">
+                  <Label>版权信息</Label>
+                  <Input
+                    value={draftConfig.site_copyright || ""}
+                    onChange={e => handleChange("site_copyright", e.target.value)}
+                    placeholder="© 2026 我的商城 版权所有"
+                  />
+                  <p className="text-xs text-muted-foreground">
+                    留空则按「© 当前年份 + 品牌名称 + 版权所有」自动生成。
+                  </p>
+                </div>
+                <div className="grid gap-2">
+                  <Label>Logo 图片 URL</Label>
+                  <Input
+                    value={draftConfig.site_logo || ""}
+                    onChange={e => handleChange("site_logo", e.target.value)}
+                    placeholder="https://你的域名/logo.png"
+                  />
+                  <p className="text-xs text-muted-foreground">
+                    填写后将替换导航栏默认图标；留空则使用内置图标。
+                  </p>
+                </div>
               </div>
-              <div className="grid gap-2">
+
+              <div className="grid gap-2 pt-4 border-t">
                 <Label>网站 URL (用于支付回调)</Label>
                 <Input 
                   value={draftConfig.site_url || ""}

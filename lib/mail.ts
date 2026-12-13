@@ -55,7 +55,7 @@ export async function sendOrderEmail(orderNo: string) {
     // 2. Fetch Resend configuration
     const settings = await prisma.systemSetting.findMany({
       where: {
-        key: { in: ['resend_api_key', 'resend_from_email', 'resend_enabled', 'site_title'] }
+        key: { in: ['resend_api_key', 'resend_from_email', 'resend_enabled', 'site_brand_name', 'site_title'] }
       }
     });
 
@@ -69,7 +69,7 @@ export async function sendOrderEmail(orderNo: string) {
     }
 
     const resend = new Resend(config.resend_api_key);
-    const siteTitle = config.site_title || 'GeekFaka';
+    const siteTitle = config.site_brand_name || config.site_title || 'GeekFaka';
 
     const deliveryFormat = (order.product as any).deliveryFormat || "SINGLE";
     const licenseList = order.licenses
