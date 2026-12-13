@@ -47,7 +47,7 @@ export default async function Home() {
       <Navbar brandName={site.brandName} logoUrl={site.logoUrl} />
       
       {/* Dynamic Announcement (Bar + Popup) */}
-      <Announcement content={site.announcement || undefined} />
+      <Announcement content={site.announcement || ""} />
 
       {/* Hero Section */}
       <section className="relative overflow-hidden pt-10 pb-6">
